@@ -92,6 +92,9 @@ gtag('config', 'G-Y0NL0YWJB6');
     .go-today-btn:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245, 166, 35, 0.5); }
     .go-today-btn:active { transform: translateY(0); }
 
+    .go-nav-btn { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; background: var(--surface2); color: var(--amber); border: 1px solid var(--amber-dark); border-radius: 50px; font: 800 .85rem 'Cairo', sans-serif; cursor: pointer; z-index: 1000; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+    .go-nav-btn:hover { background: var(--surface3); }
+
     .main-overlay {
         position: fixed; top: 0; right: -100%;
         width: 100%; height: 100%;
@@ -191,10 +194,30 @@ gtag('config', 'G-Y0NL0YWJB6');
 
     .calendar-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     .calendar-table th { color: var(--text-muted); font-weight: 600; padding: 6px 2px; text-align: center; }
-    .calendar-table td { text-align: center; padding: 8px 4px; border: 1px solid var(--border); min-width: 32px; position: relative; font-size: 0.95rem; }
+    .calendar-table td { text-align: center; padding: 3px; border: 1px solid var(--border); min-width: 32px; position: relative; font-size: 0.95rem; }
     .calendar-table td.today { background: #1F1800; color: var(--amber); font-weight: 700; border-color: var(--amber); }
-    .calendar-table td .greg-num { display: block; font-size: 1.1rem; font-weight: 700; }
-    .calendar-table td .hijri-num { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 2px; }
+    .calendar-day-button { width: 100%; min-height: 54px; padding: 5px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font: inherit; transition: background .18s, color .18s; }
+    .calendar-day-button:hover, .calendar-day-button:focus-visible { background: var(--surface3); outline: 2px solid var(--amber); outline-offset: -2px; }
+    .calendar-table td.today .calendar-day-button { color: var(--amber); }
+    .calendar-day-button .greg-num { display: block; font-size: 1.05rem; font-weight: 800; }
+    .calendar-day-button .hijri-num { font-size: 0.66rem; color: var(--text-muted); display: block; line-height: 1.2; }
+
+    .year-navigation { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+    .year-navigation .calendar-year-title { flex: 1; margin: 8px 0; }
+    .year-nav-btn { padding: 9px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface2); color: var(--text-primary); font: 700 .85rem 'Cairo', sans-serif; cursor: pointer; }
+    .year-nav-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .calendar-hint { margin: 0; text-align: center; color: var(--text-muted); font-size: .84rem; }
+
+    .day-detail-card { width: 100%; max-width: 620px; margin: 26px auto; padding: 30px; border: 1px solid var(--border); border-radius: var(--radius); background: linear-gradient(145deg, var(--surface), #201b11); text-align: center; }
+    .day-detail-eyebrow { color: var(--text-muted); font-size: .9rem; }
+    .day-detail-weekday { margin: 10px 0 4px; color: var(--amber); font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 900; }
+    .day-detail-gregorian { font-size: 1.15rem; font-weight: 700; }
+    .day-detail-hijri { margin-top: 8px; color: var(--amber); font-size: 1.1rem; font-weight: 700; }
+    .day-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; text-align: right; }
+    .day-detail-item { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface2); }
+    .day-detail-item span { display: block; color: var(--text-muted); font-size: .78rem; margin-bottom: 5px; }
+    .day-detail-item strong { display: block; color: var(--text-primary); font-size: .95rem; overflow-wrap: anywhere; }
+    .detail-appointment-btn { width: 100%; margin-top: 18px; }
 
     .panel {
         background: var(--surface);
@@ -280,6 +303,27 @@ gtag('config', 'G-Y0NL0YWJB6');
         width: 100%; display: flex; flex-direction: column; align-items: center;
         padding: 16px 16px 80px;
         gap: 16px;
+    }
+
+    .calendar-nav { width: 100%; max-width: 460px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 88px; }
+    .calendar-nav-title { font-size: .95rem; color: var(--amber); font-weight: 800; }
+    .calendar-nav-row { display: flex; gap: 8px; align-items: end; }
+    .calendar-nav-field { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 5px; color: var(--text-muted); font-size: .75rem; }
+    .calendar-nav input, .calendar-nav select { width: 100%; min-width: 0; height: 44px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; background: var(--surface2); color: var(--text-primary); font: 600 .9rem 'Cairo', sans-serif; }
+    .calendar-nav input:focus, .calendar-nav select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+    .calendar-nav-btn { min-height: 44px; padding: 8px 11px; border: 1px solid var(--amber-dark); border-radius: 10px; background: var(--amber); color: #15110a; font: 800 .82rem 'Cairo', sans-serif; cursor: pointer; white-space: nowrap; }
+    .calendar-nav-btn.secondary { background: var(--surface2); color: var(--text-primary); border-color: var(--border); }
+    .calendar-nav-btn:hover { filter: brightness(1.08); }
+    .calendar-nav-note { margin: 0; color: var(--text-muted); font-size: .75rem; line-height: 1.7; }
+
+    @media (max-width: 520px) {
+        .calendar-nav { padding: 14px; }
+        .calendar-nav-row { gap: 6px; }
+        .calendar-nav-btn { padding: 7px 8px; font-size: .74rem; }
+        .day-detail-card { padding: 22px 16px; }
+        .day-detail-grid { grid-template-columns: 1fr; }
+        .year-navigation { gap: 6px; }
+        .year-nav-btn { padding: 8px; font-size: .72rem; }
     }
 
     .day-card {
@@ -482,6 +526,37 @@ gtag('config', 'G-Y0NL0YWJB6');
 </header>
 
 <button class="go-today-btn" onclick="scrollToToday()">اليوم</button>
+<button class="go-nav-btn" type="button" onclick="scrollToCalendarNav()">اختيار تاريخ</button>
+
+<section class="calendar-nav" aria-label="الانتقال إلى تاريخ في التقويم">
+    <div class="calendar-nav-title">انتقل إلى أي تاريخ</div>
+    <div class="calendar-nav-row">
+        <label class="calendar-nav-field">اختر التاريخ مباشرة
+            <input type="date" id="calendarDateInput" aria-label="اختر التاريخ الذي تريد عرضه" onchange="jumpToChosenDate()">
+        </label>
+        <button class="calendar-nav-btn" type="button" onclick="jumpToChosenDate()">اذهب للتاريخ</button>
+    </div>
+    <div class="calendar-nav-row">
+        <label class="calendar-nav-field">المدة
+            <input type="number" id="calendarJumpAmount" min="1" step="1" value="100" inputmode="numeric" aria-label="عدد الأيام أو الأشهر أو السنوات">
+        </label>
+        <label class="calendar-nav-field" style="max-width:115px">الوحدة
+            <select id="calendarJumpUnit" aria-label="وحدة الانتقال"><option value="day">يوم</option><option value="month">شهر</option><option value="year">سنة</option></select>
+        </label>
+        <button class="calendar-nav-btn secondary" type="button" onclick="jumpByPeriod(-1)">للسابق</button>
+        <button class="calendar-nav-btn" type="button" onclick="jumpByPeriod(1)">للقادم</button>
+    </div>
+    <div class="calendar-nav-row">
+        <label class="calendar-nav-field">مدى البطاقات قبل وبعد التاريخ
+            <input type="number" id="calendarRangeAmount" min="1" step="1" value="1" inputmode="numeric" aria-label="مقدار مدى البطاقات قبل وبعد التاريخ">
+        </label>
+        <label class="calendar-nav-field" style="max-width:115px">الوحدة
+            <select id="calendarRangeUnit" aria-label="وحدة مدى البطاقات"><option value="day">يوم</option><option value="month">شهر</option><option value="year" selected>سنة</option></select>
+        </label>
+        <button class="calendar-nav-btn" type="button" onclick="applyCalendarRange()">تطبيق المدى</button>
+    </div>
+    <p class="calendar-nav-note" id="calendarNavStatus" aria-live="polite">تعرض الصفحة افتراضيًا بطاقات سنة قبل وسنة بعد التاريخ المختار. اختر تاريخًا أو غيّر المدى كما تريد.</p>
+</section>
 
 <div class="appt-modal-overlay" id="apptModalOverlay">
     <div class="appt-modal">
@@ -519,12 +594,28 @@ gtag('config', 'G-Y0NL0YWJB6');
 <div class="sub-page" id="fullCalendarPage">
     <div class="sub-header">
         <div class="back-btn" onclick="closeSub('fullCalendarPage')">&#8594;</div>
-        <h2>التقويم السنوي 2026 م</h2>
+        <h2 id="calendarYearHeading">التقويم السنوي</h2>
         <div style="width:40px"></div>
     </div>
     <div class="sub-content" style="max-width: none; padding: 20px;">
-        <div class="calendar-year-title">تقويم ميلادي 2026 م</div>
+        <div class="year-navigation">
+            <button class="year-nav-btn" type="button" onclick="changeCalendarYear(-1)">السنة السابقة</button>
+            <div class="calendar-year-title" id="calendarYearTitle"></div>
+            <button class="year-nav-btn" type="button" onclick="changeCalendarYear(1)">السنة التالية</button>
+        </div>
+        <p class="calendar-hint">اضغط على أي تاريخ لعرض تفاصيل اليوم وإضافة موعدك.</p>
         <div class="month-grid" id="monthGrid"></div>
+    </div>
+</div>
+
+<div class="sub-page" id="dayDetailPage">
+    <div class="sub-header">
+        <button class="back-btn" type="button" aria-label="العودة إلى التقويم السنوي" onclick="closeSub('dayDetailPage')">&#8594;</button>
+        <h2>تفاصيل اليوم</h2>
+        <div style="width:40px"></div>
+    </div>
+    <div class="sub-content" style="max-width:700px;">
+        <div id="dayDetailContent"></div>
     </div>
 </div>
 
@@ -861,20 +952,24 @@ gtag('config', 'G-Y0NL0YWJB6');
     }
 
     function saveAppt() {
+        var savedKey = currentApptKey;
         var text = document.getElementById('apptInput').value.trim();
         var appts = getAppts();
-        if (text) { appts[currentApptKey] = text; } else { delete appts[currentApptKey]; }
+        if (text) { appts[savedKey] = text; } else { delete appts[savedKey]; }
         saveAppts(appts);
-        updateApptDisplay(currentApptKey, text);
+        updateApptDisplay(savedKey, text);
         closeApptModal();
+        if (document.getElementById('dayDetailPage').classList.contains('active')) openDayDetail(savedKey);
     }
 
     function deleteAppt() {
+        var deletedKey = currentApptKey;
         var appts = getAppts();
-        delete appts[currentApptKey];
+        delete appts[deletedKey];
         saveAppts(appts);
-        updateApptDisplay(currentApptKey, '');
+        updateApptDisplay(deletedKey, '');
         closeApptModal();
+        if (document.getElementById('dayDetailPage').classList.contains('active')) openDayDetail(deletedKey);
     }
 
     function updateApptDisplay(dateKey, text) {
@@ -911,93 +1006,207 @@ gtag('config', 'G-Y0NL0YWJB6');
     }
 
     var appts = getAppts();
+    var viewCenterDate = new Date(today);
+    var calendarYear = today.getFullYear();
 
-    for (var i = -30; i <= 30; i++) {
-        var date = new Date(today);
-        date.setDate(today.getDate() + i);
-        var isToday = i === 0;
-        var h = getHijriParts(date);
-        var gD = date.getDate();
-        var gM = date.getMonth();
-        var gY = date.getFullYear();
-        var dayName = dayFmt.format(date);
-        var gregMonthName = gregorianMonths[gM];
-        var gregMonthNum = gM + 1;
+    function dateKey(date) {
+        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+    }
 
-        var dateKey = gY + '-' + String(gM+1).padStart(2,'0') + '-' + String(gD).padStart(2,'0');
-        var dateLabel = dayName + '، ' + gD + ' ' + gregMonthName + ' ' + gY;
-        var existingAppt = appts[dateKey] || '';
+    function dateFromKey(key) {
+        var parts = key.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
 
-        var diffText = '';
-        if (i > 0) diffText = 'بعد ' + i + ' يوم';
-        else if (i < 0) diffText = 'منذ ' + Math.abs(i) + ' يوم';
-        else diffText = 'اليوم';
+    function dayDifference(date, base) {
+        return Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(base.getFullYear(), base.getMonth(), base.getDate())) / 86400000);
+    }
 
-        var card = document.createElement('div');
-        card.className = 'day-card' + (isToday ? ' is-today' : '');
-        if (isToday) card.id = 'today-card';
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, function(ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
 
-        card.innerHTML = (isToday ? '<div class="today-badge">اليوم</div>' : '') +
-            '<div class="card-inner">' +
-            '<div class="date-block">' +
-            '<div class="date-num">' + gD + '</div>' +
-            '<div class="date-month">' + gregMonthName.substring(0, 5) + ' (' + gregMonthNum + ')</div>' +
-            '</div>' +
-            '<div class="card-info">' +
-            /* إضافة اسم اليوم بخط صغير */
-            '<div style="font-size: 0.85rem; color: var(--amber); font-weight: 700; margin-bottom: 2px;">' + dayName + '</div>' +
-            '<div class="greg-date">' + gD + ' ' + gregMonthName + ' (' + gregMonthNum + ') ' + gY + '</div>' +
-            '<div class="hijri-date">&#127769; ' + h.d + ' ' + h.m + ' (' + h.monthNum + ') ' + h.y + '</div>' +
-            '</div>' +
-            '<div class="diff-tag">' + diffText + '</div>' +
-            '</div>' +
-            '<div class="appt-display' + (existingAppt ? ' has-appt' : '') + '" id="appt-display-' + dateKey + '">' + (existingAppt ? '- ' + existingAppt : '') + '</div>' +
-            '<div class="day-diff-row" id="diff-' + i + '"><span>&#10024;</span> <span>' + getRandomDua() + '</span></div>' +
-            '<div class="add-appt-btn" title="اضافة موعد">+</div>';
+    function formatDayLabel(date) {
+        return dayFmt.format(date) + '، ' + date.getDate() + ' ' + gregorianMonths[date.getMonth()] + ' ' + date.getFullYear();
+    }
 
-        (function(capturedI, capturedDateKey, capturedDateLabel) {
-            card.querySelector('.add-appt-btn').addEventListener('click', function(e) {
-                openApptModal(e, capturedDateKey, capturedDateLabel);
-            });
+    function scrollToDate(date) {
+        var target = document.getElementById('day-card-' + dateKey(date));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
-            card.addEventListener('click', function() {
-                var row = document.getElementById('diff-' + capturedI);
-                document.querySelectorAll('.day-diff-row').forEach(function(r) {
-                    if (r !== row) r.parentElement.classList.remove('open');
+    function renderDayList(centerDate, focusDate) {
+        cal.innerHTML = '';
+        var center = new Date(centerDate.getFullYear(), centerDate.getMonth(), centerDate.getDate());
+        var rangeAmount = Math.max(1, parseInt(document.getElementById('calendarRangeAmount').value, 10) || 1);
+        var rangeUnit = document.getElementById('calendarRangeUnit').value || 'year';
+        var firstDate = shiftCalendarDate(center, -rangeAmount, rangeUnit);
+        var lastDate = shiftCalendarDate(center, rangeAmount, rangeUnit);
+        var rangeDays = dayDifference(lastDate, firstDate);
+        if (rangeDays > 3652) {
+            document.getElementById('calendarNavStatus').textContent = 'الحد الأقصى لمدى البطاقات خمس سنوات قبل وخمس سنوات بعد التاريخ؛ قلّل المدى ثم حاول مجددًا.';
+            return;
+        }
+        for (var i = 0; i <= rangeDays; i++) {
+            var date = new Date(firstDate);
+            date.setDate(firstDate.getDate() + i);
+            var isToday = dateKey(date) === dateKey(today);
+            var h = getHijriParts(date);
+            var gD = date.getDate();
+            var gM = date.getMonth();
+            var gY = date.getFullYear();
+            var dayName = dayFmt.format(date);
+            var gregMonthName = gregorianMonths[gM];
+            var gregMonthNum = gM + 1;
+            var key = dateKey(date);
+            var dateLabel = formatDayLabel(date);
+            var existingAppt = appts[key] || '';
+            var offsetFromToday = dayDifference(date, today);
+            var diffText = offsetFromToday > 0 ? 'بعد ' + offsetFromToday + ' يوم' : (offsetFromToday < 0 ? 'قبل ' + Math.abs(offsetFromToday) + ' يوم' : 'اليوم');
+
+            var card = document.createElement('div');
+            card.className = 'day-card' + (isToday ? ' is-today' : '');
+            card.id = 'day-card-' + key;
+            card.innerHTML = (isToday ? '<div class="today-badge">اليوم</div>' : '') +
+                '<div class="card-inner"><div class="date-block"><div class="date-num">' + gD + '</div><div class="date-month">' + gregMonthName.substring(0, 5) + ' (' + gregMonthNum + ')</div></div>' +
+                '<div class="card-info"><div style="font-size:.85rem;color:var(--amber);font-weight:700;margin-bottom:2px;">' + dayName + '</div>' +
+                '<div class="greg-date">' + gD + ' ' + gregMonthName + ' (' + gregMonthNum + ') ' + gY + '</div>' +
+                '<div class="hijri-date">&#127769; ' + h.d + ' ' + h.m + ' (' + h.monthNum + ') ' + h.y + '</div></div>' +
+                '<div class="diff-tag">' + diffText + '</div></div>' +
+                '<div class="appt-display' + (existingAppt ? ' has-appt' : '') + '" id="appt-display-' + key + '">' + (existingAppt ? '- ' + escapeHtml(existingAppt) : '') + '</div>' +
+                '<div class="day-diff-row" id="diff-' + key + '"><span>&#10024;</span> <span>' + getRandomDua() + '</span></div>' +
+                '<button class="add-appt-btn" type="button" aria-label="إضافة موعد ليوم ' + escapeHtml(dateLabel) + '" title="إضافة موعد">+</button>';
+
+            (function(capturedKey, capturedDateLabel, capturedCard) {
+                capturedCard.querySelector('.add-appt-btn').addEventListener('click', function(e) { openApptModal(e, capturedKey, capturedDateLabel); });
+                capturedCard.addEventListener('click', function(e) {
+                    if (e.target.closest('.add-appt-btn')) return;
+                    var row = document.getElementById('diff-' + capturedKey);
+                    document.querySelectorAll('.day-diff-row').forEach(function(r) { if (r !== row) r.parentElement.classList.remove('open'); });
+                    row.parentElement.classList.toggle('open');
                 });
-                row.parentElement.classList.toggle('open');
-            });
-        })(i, dateKey, dateLabel);
+            })(key, dateLabel, card);
+            cal.appendChild(card);
+        }
+        document.getElementById('calendarNavStatus').textContent = 'تُعرض ' + (rangeDays + 1) + ' بطاقة من ' + formatDayLabel(firstDate) + ' إلى ' + formatDayLabel(lastDate) + '.';
+        if (focusDate) requestAnimationFrame(function() { scrollToDate(focusDate); });
+    }
 
-        cal.appendChild(card);
+    function applyCalendarRange() {
+        var amount = parseInt(document.getElementById('calendarRangeAmount').value, 10);
+        if (!Number.isFinite(amount) || amount < 1) {
+            document.getElementById('calendarNavStatus').textContent = 'أدخل مدى صحيحًا يبدأ من 1.';
+            return;
+        }
+        renderDayList(viewCenterDate, viewCenterDate);
+    }
+
+    function jumpToChosenDate() {
+        var value = document.getElementById('calendarDateInput').value;
+        if (!value) { document.getElementById('calendarNavStatus').textContent = 'اختر تاريخًا أولًا، أو استخدم أزرار المدة.'; return; }
+        var chosen = dateFromKey(value);
+        if (isNaN(chosen.getTime())) { document.getElementById('calendarNavStatus').textContent = 'التاريخ المدخل غير صالح.'; return; }
+        viewCenterDate = chosen;
+        renderDayList(viewCenterDate, chosen);
+    }
+
+    function shiftCalendarDate(date, amount, unit) {
+        var result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        if (unit === 'day') { result.setDate(result.getDate() + amount); return result; }
+        var originalDay = result.getDate();
+        result.setDate(1);
+        if (unit === 'month') result.setMonth(result.getMonth() + amount);
+        else result.setFullYear(result.getFullYear() + amount);
+        var lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+        result.setDate(Math.min(originalDay, lastDay));
+        return result;
+    }
+
+    function jumpByPeriod(direction) {
+        var amount = parseInt(document.getElementById('calendarJumpAmount').value, 10);
+        if (!Number.isFinite(amount) || amount < 1) { document.getElementById('calendarNavStatus').textContent = 'أدخل مدة صحيحة تبدأ من 1.'; return; }
+        var unit = document.getElementById('calendarJumpUnit').value;
+        viewCenterDate = shiftCalendarDate(viewCenterDate, amount * direction, unit);
+        document.getElementById('calendarDateInput').value = dateKey(viewCenterDate);
+        renderDayList(viewCenterDate, viewCenterDate);
+    }
+
+    function scrollToToday() {
+        viewCenterDate = new Date(today);
+        document.getElementById('calendarDateInput').value = '';
+        renderDayList(viewCenterDate, today);
+    }
+
+    function scrollToCalendarNav() {
+        document.querySelector('.calendar-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function changeCalendarYear(amount) {
+        calendarYear += amount;
+        generateFullYearCalendar();
+    }
+
+    function showDateInMainList(key) {
+        var date = dateFromKey(key);
+        closeSub('dayDetailPage');
+        closeSub('fullCalendarPage');
+        viewCenterDate = date;
+        document.getElementById('calendarDateInput').value = key;
+        renderDayList(viewCenterDate, date);
+    }
+
+    function openDayDetail(key) {
+        var date = dateFromKey(key);
+        var h = getHijriParts(date);
+        var dayIndex = dayDifference(date, new Date(date.getFullYear(), 0, 1)) + 1;
+        var daysInYear = new Date(date.getFullYear(), 1, 29).getMonth() === 1 ? 366 : 365;
+        var appointment = appts[key] || '';
+        var label = formatDayLabel(date);
+        document.getElementById('dayDetailContent').innerHTML =
+            '<article class="day-detail-card"><div class="day-detail-eyebrow">تفاصيل التاريخ</div>' +
+            '<div class="day-detail-weekday">' + dayFmt.format(date) + '</div>' +
+            '<div class="day-detail-gregorian">' + date.getDate() + ' ' + gregorianMonths[date.getMonth()] + ' ' + date.getFullYear() + ' م</div>' +
+            '<div class="day-detail-hijri">&#127769; ' + h.d + ' ' + h.m + ' ' + h.y + ' هـ</div>' +
+            '<div class="day-detail-grid"><div class="day-detail-item"><span>اليوم من السنة</span><strong>' + dayIndex + ' من ' + daysInYear + '</strong></div>' +
+            '<div class="day-detail-item"><span>الموعد المحفوظ</span><strong>' + (appointment ? escapeHtml(appointment) : 'لا يوجد موعد لهذا اليوم') + '</strong></div></div>' +
+            '<button class="calc-btn detail-appointment-btn" type="button" onclick="openApptModal(event, \'' + key + '\', \'' + escapeHtml(label) + '\')">' + (appointment ? 'تعديل الموعد' : 'إضافة موعد لهذا اليوم') + '</button>' +
+            '<button class="year-nav-btn" type="button" style="margin-top:10px;width:100%" onclick="showDateInMainList(\'' + key + '\')">عرض هذا اليوم في القائمة الرئيسية</button></article>';
+        document.getElementById('dayDetailPage').classList.add('active');
     }
 
     function generateFullYearCalendar() {
         var monthGrid = document.getElementById('monthGrid');
         monthGrid.innerHTML = '';
+        var yearHeading = 'التقويم السنوي ' + calendarYear + ' م';
+        document.getElementById('calendarYearHeading').textContent = yearHeading;
+        document.getElementById('calendarYearTitle').textContent = 'تقويم ميلادي ' + calendarYear + ' م';
         var weekdays = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+        var hijriShort = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma', { day: 'numeric', month: 'short' });
 
         for (var month = 0; month < 12; month++) {
             var monthCard = document.createElement('div');
             monthCard.className = 'month-card';
             var monthName = gregorianMonths[month];
-            var html = '<div class="month-name">' + monthName + ' 2026 م</div>';
+            var html = '<div class="month-name">' + monthName + ' ' + calendarYear + ' م</div>';
             html += '<table class="calendar-table"><thead><tr>';
-            weekdays.forEach(function(day) { html += '<th>' + day + '</th>'; });
-            html += '</tr></thead><tbody>';
+            weekdays.forEach(function(day) { html += '<th scope="col">' + day + '</th>'; });
+            html += '</tr></thead><tbody><tr>';
 
-            var firstDay = new Date(2026, month, 1);
+            var firstDay = new Date(calendarYear, month, 1);
             var startingDay = firstDay.getDay();
-            html += '<tr>';
-            for (var x = 0; x < startingDay; x++) { html += '<td></td>'; }
+            for (var x = 0; x < startingDay; x++) html += '<td aria-hidden="true"></td>';
 
-            var daysInMonth = new Date(2026, month + 1, 0).getDate();
+            var daysInMonth = new Date(calendarYear, month + 1, 0).getDate();
             for (var day = 1; day <= daysInMonth; day++) {
-                var currentDate = new Date(2026, month, day);
-                var isTodayCell = currentDate.toDateString() === today.toDateString();
-                var hijriStr = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma', { day: 'numeric', month: 'long' }).format(currentDate);
-                if ((day + startingDay - 1) % 7 === 0 && day !== 1) { html += '</tr><tr>'; }
-                html += '<td class="' + (isTodayCell ? 'today' : '') + '"><span class="greg-num">' + day + '</span><span class="hijri-num">' + hijriStr + '</span></td>';
+                var currentDate = new Date(calendarYear, month, day);
+                var key = dateKey(currentDate);
+                var isTodayCell = key === dateKey(today);
+                var hijriStr = hijriShort.format(currentDate);
+                if ((day + startingDay - 1) % 7 === 0 && day !== 1) html += '</tr><tr>';
+                var ariaLabel = formatDayLabel(currentDate) + '، ' + hijriStr + ' هجري، اضغط للتفاصيل';
+                html += '<td class="' + (isTodayCell ? 'today' : '') + '"><button class="calendar-day-button" type="button" onclick="openDayDetail(\'' + key + '\')" aria-label="' + escapeHtml(ariaLabel) + '"><span class="greg-num">' + day + '</span><span class="hijri-num">' + hijriStr + '</span></button></td>';
             }
             html += '</tr></tbody></table>';
             monthCard.innerHTML = html;
@@ -1005,9 +1214,11 @@ gtag('config', 'G-Y0NL0YWJB6');
         }
     }
 
+    renderDayList(viewCenterDate, today);
+
     window.addEventListener('load', function() {
         setTimeout(function() {
-            scrollToToday();
+            scrollToDate(today);
             generateFullYearCalendar();
         }, 150);
     });
